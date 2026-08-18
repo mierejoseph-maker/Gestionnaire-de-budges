@@ -6,6 +6,12 @@ Une application web légère pour enregistrer ses revenus et dépenses, puis sui
 
 L'application fonctionne entièrement dans le navigateur. Les opérations ajoutées sont sauvegardées localement : aucune donnée n'est envoyée sur un serveur.
 
+## Capture d'écran
+
+<img src="Photo/Capture d'écran 2026-08-18 183837.png" alt="Capture d'écran" whidt="1400px" />
+
+<img src="Photo/Capture d'écran 2026-08-18 184005.png" alt="Capture d'écran" whidt="375px" />
+
 ## Fonctionnalités
 
 - Ajout d'une opération avec un libellé, un montant et un type.
