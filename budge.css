@@ -1,0 +1,542 @@
+:root {
+  /* Couleurs */
+  --paper: #e8efe8;
+  --paper-line: #d3dfd4;
+  --surface: rgba(255, 255, 255, 0.88);
+  --ink: #10281f;
+  --ink-soft: #476057;
+  --border: #c0d2c4;
+
+  --income: #1f7a4d;
+  --income-bg: #e3f3e9;
+  --expense: #b23a2e;
+  --expense-bg: #fbe9e6;
+  --gold: #e6a929;
+
+  /* Typographie */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Rythme */
+  --radius: 14px;
+  --gap: 1.5rem;
+  --shadow-card: 0 14px 35px rgba(23, 57, 43, 0.1), 0 2px 6px rgba(23, 57, 43, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Reset minimal
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 10% 0%, #fff7da 0, transparent 27rem),
+    radial-gradient(circle at 95% 24%, #cfe8d8 0, transparent 28rem),
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: auto, auto, 100% 2rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input:focus-visible,
+button:focus-visible,
+label:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  padding: 3.5rem 1.25rem 2.5rem;
+  border-bottom: 0;
+  background: linear-gradient(118deg, #10281f, #1e5940 62%, #347253);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  right: -8rem;
+  top: -17rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.04), 0 0 0 6rem rgba(255, 255, 255, 0.03);
+}
+
+.site-header__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d5e9dc;
+}
+
+.site-header h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.045em;
+  color: white;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.16);
+}
+
+.site-header .mark {
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Layout principal — Grid
+   -------------------------------------------------------------------------- */
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "entry"
+    "summary"
+    "ledger";
+}
+
+.panel--entry {
+  grid-area: entry;
+}
+.panel--summary {
+  grid-area: summary;
+}
+.panel--ledger {
+  grid-area: ledger;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 42px rgba(23, 57, 43, 0.14);
+}
+
+.panel h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid #e6f0e7;
+  letter-spacing: -0.015em;
+}
+
+/* Tablette : 768px — on aère le formulaire et on passe les radios en ligne */
+@media (min-width: 600px) {
+  .radio-group {
+    flex-direction: row;
+  }
+
+  .app {
+    padding-inline: 2rem;
+  }
+}
+
+/* Desktop : 1024px+ — deux colonnes, opérations à droite */
+@media (min-width: 1000px) {
+  .app {
+    grid-template-columns: minmax(320px, 400px) 1fr;
+    grid-template-areas:
+      "entry   ledger"
+      "summary ledger";
+    align-items: start;
+  }
+
+  .panel--ledger {
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    position: sticky;
+    top: 1.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Formulaire
+   -------------------------------------------------------------------------- */
+
+.field {
+  margin-bottom: 1.1rem;
+  border: none;
+  padding: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.field legend {
+  padding: 0;
+}
+
+.field input[type="text"],
+.field input[type="number"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f7faf7;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.field input[type="text"]:focus,
+.field input[type="number"]:focus {
+  border-color: var(--income);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(31, 122, 77, 0.13);
+  outline: none;
+}
+
+.field input::placeholder {
+  color: #8a978d;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--expense);
+  background: var(--expense-bg);
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--expense);
+  min-height: 1.1em;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.radio-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.radio-option:hover { transform: translateY(-1px); }
+
+.radio-option input {
+  accent-color: currentColor;
+}
+
+.radio-option--income:has(input:checked) {
+  background: var(--income-bg);
+  border-color: var(--income);
+  color: var(--income);
+}
+
+.radio-option--expense:has(input:checked) {
+  background: var(--expense-bg);
+  border-color: var(--expense);
+  color: var(--expense);
+}
+
+.btn-add {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #143b2c, #1f7a4d);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 9px 17px rgba(20, 59, 44, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-add:hover {
+  background: linear-gradient(120deg, #102d21, #218857);
+  transform: translateY(-2px);
+  box-shadow: 0 13px 22px rgba(20, 59, 44, 0.3);
+}
+
+.btn-add:active {
+  transform: translateY(1px);
+}
+
+/* --------------------------------------------------------------------------
+   Synthèse + tampon du solde (élément signature)
+   -------------------------------------------------------------------------- */
+
+.summary-list {
+  margin: 0 0 1.5rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.summary-row dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.amount {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.amount--income {
+  color: var(--income);
+}
+.amount--expense {
+  color: var(--expense);
+}
+
+.balance-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  margin: 1.5rem auto 0.5rem;
+  padding: 1.1rem 1.25rem;
+  width: min(220px, 100%);
+  aspect-ratio: 1 / 1;
+  max-width: 220px;
+  border: 5px double var(--income);
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  background: radial-gradient(circle at 30% 25%, #fff, var(--income-bg));
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.8), 0 12px 20px rgba(31, 122, 77, 0.13);
+  color: var(--income);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.balance-stamp.is-negative {
+  color: var(--expense);
+  border-color: var(--expense);
+}
+
+.balance-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.balance-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 5vw, 1.6rem);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Liste des opérations — feuille de registre
+   -------------------------------------------------------------------------- */
+
+.ledger-empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-image: repeating-linear-gradient(
+    var(--surface) 0,
+    var(--surface) 2.6rem,
+    var(--paper-line) 2.6rem,
+    var(--paper-line) calc(2.6rem + 1px)
+  );
+}
+
+.ledger-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.6rem;
+  padding: 0 0.25rem;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.ledger-entry:hover {
+  background: rgba(227, 243, 233, 0.75);
+  transform: translateX(4px);
+}
+
+.ledger-entry__type-flag {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--income);
+  box-shadow: 0 0 0 4px var(--income-bg);
+  flex-shrink: 0;
+}
+
+.ledger-entry[data-type="depense"] .ledger-entry__type-flag {
+  background: var(--expense);
+  box-shadow: 0 0 0 4px var(--expense-bg);
+}
+
+.ledger-entry__label {
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ledger-entry__date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  justify-self: end;
+}
+
+.ledger-entry__amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-align: right;
+  justify-self: end;
+}
+
+.ledger-entry[data-type="revenu"] .ledger-entry__amount {
+  color: var(--income);
+}
+.ledger-entry[data-type="depense"] .ledger-entry__amount {
+  color: var(--expense);
+}
+
+.ledger-entry__delete {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background 0.15s ease;
+}
+.ledger-entry[data-type="depense"] .ledger-entry__delete {
+  background: var(--expense-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Pied de page
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+@media (min-width: 1000px) {
+  .panel--summary { background: linear-gradient(145deg, #ffffff, #eaf6ed); }
+}
+
+.site-footer code {
+  font-family: var(--font-mono);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.05rem 0.3rem;
+}

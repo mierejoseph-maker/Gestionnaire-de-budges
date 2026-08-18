@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Budget app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#eef2ee"/>
+      <stop offset="100%" stop-color="#dfe9e1"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#b6862c"/>
+      <stop offset="100%" stop-color="#d9ac4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect x="16" y="16" width="96" height="96" rx="20" fill="#16241f"/>
+  <path d="M36 41h52c7.7 0 14 6.3 14 14v18c0 7.7-6.3 14-14 14H36V41Z" fill="#ffffff" opacity="0.6"/>
+  <path d="M38 40.5h52.4c9.2 0 16.6 7.4 16.6 16.6v18.8c0 9.2-7.4 16.6-16.6 16.6H38V40.5Z" fill="none" stroke="#b6862c" stroke-width="4"/>
+  <path d="M43 77.5h44.5M43 58.5h34" stroke="#16241f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="90" cy="46" r="18" fill="url(#coin)"/>
+  <path d="M90 32v28M76 46h28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <path d="M58 96c8-5.7 18.7-8.8 30.8-8.8 10.9 0 19.5 2 27.2 6.8" fill="none" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round"/>
+</svg>

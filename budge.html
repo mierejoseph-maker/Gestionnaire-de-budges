@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16241f" />
+    <title>Calculateur de budge personnel</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="budge.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <p class="eyebrow">Registre personnel</p>
+        <h1>Votre Budget<span class="mark">.</span></h1>
+      </div>
+    </header>
+
+    <main class="app">
+      <section class="panel panel--entry" aria-labelledby="form-title">
+        <h2 id="form-title">Nouvelle tâche</h2>
+
+        <form id="operation-form" novalidate>
+          <div class="field">
+            <label for="label">Ajouter tâche</label>
+            <input
+              type="text"
+              id="label"
+              name="label"
+              placeholder="Ex. Salaire, Courses, Loyer…"
+              autocomplete="off"
+            />
+            <p class="field-error" id="label-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="amount">Montant</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+            <p class="field-error" id="amount-error" role="alert"></p>
+          </div>
+
+          <fieldset class="field field--type">
+            <legend>Type de tâche</legend>
+            <div class="radio-group">
+              <label class="radio-option radio-option--income">
+                <input type="radio" name="type" value="revenu" checked />
+                <span>Revenu</span>
+              </label>
+              <label class="radio-option radio-option--expense">
+                <input type="radio" name="type" value="depense" />
+                <span>Dépense</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-add">Ajouter la tâche</button>
+        </form>
+      </section>
+
+      <section class="panel panel--summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Votre solde</h2>
+
+        <dl class="summary-list">
+          <div class="summary-row">
+            <dt>Total des revenus</dt>
+            <dd id="total-income" class="amount amount--income">
+              0,00&nbsp;XAF
+            </dd>
+          </div>
+          <div class="summary-row">
+            <dt>Total des dépenses</dt>
+            <dd id="total-expense" class="amount amount--expense">
+              0,00&nbsp;XAF
+            </dd>
+          </div>
+        </dl>
+
+        <div class="balance-stamp" id="balance-stamp">
+          <span class="balance-label">Solde</span>
+          <span class="balance-value" id="balance-value">0,00&nbsp;XAF</span>
+        </div>
+      </section>
+
+      <section class="panel panel--ledger" aria-labelledby="ledger-title">
+        <h2 id="ledger-title">Votre budge</h2>
+        <p class="ledger-empty" id="ledger-empty">
+          Aucune tâches enregistrée pour le moment.
+        </p>
+        <ul class="ledger-list" id="ledger-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Les données sont enregistrées uniquement dans votre navigateur</p>
+    </footer>
+
+    <template id="operation-template">
+      <li class="ledger-entry" data-id="">
+        <span class="ledger-entry__type-flag" aria-hidden="true"></span>
+        <span class="ledger-entry__label"></span>
+        <span class="ledger-entry__date"></span>
+        <span class="ledger-entry__amount"></span>
+        <button
+          type="button"
+          class="ledger-entry__delete"
+          aria-label="Supprimer cette opération"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </li>
+    </template>
+
+    <script src="budge.js"></script>
+  </body>
+</html>
